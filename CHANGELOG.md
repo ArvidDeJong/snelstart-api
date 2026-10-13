@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Documentation only; nothing in the package changes.
+- The installation page now says where the two keys come from, as the SnelStart developer portal and
+  SnelStart Web describe it: the subscription key from a subscription on "Ontwikkeling & Test" in the
+  portal (90 days, limited calls, free to renew), the client key from the "Maatwerk" tile under
+  Koppelingen in SnelStart Web, shown once, replaced by generating a new one. It also summarises what
+  the portal says about certification, which is what gives a permanent key.
+- "How it works" describes SnelStart's activation link and webhook for a production integration, with
+  what to do for each `ActionType`, and that the package has no route for it; the home page says so
+  too. It also notes that the portal lists `grant_type` `password`, which the package does not implement.
+- Troubleshooting: a refused client key after it was generated again, and `cURL error 35` against the
+  TLS 1.2 requirement the portal states.
+- The FAQ answer about requirements and the Laravel Boost guideline and skill carry the same facts,
+  and the skill tells an assistant not to ask for a key in the chat.
+
 ## [2.0.0] - 2026-10-13
 
 Version 2.0: a rewrite. The two clients of 1.x, one for Laravel and one on cURL, are now one plain

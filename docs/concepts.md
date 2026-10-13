@@ -30,6 +30,8 @@ grant_type=clientkey&clientkey=<your client key>
 
 The token from the answer goes with every API call in the `Authorization: Bearer` header. The client does this before the first call; you never fetch a token yourself.
 
+The SnelStart developer portal lists two values for `grant_type`, `clientkey` and `password`. The package implements `clientkey` only.
+
 ## Where the token is kept
 
 A token is kept until sixty seconds before SnelStart says it expires (`expires_in`, 3600 seconds when the answer does not say). A token that would expire within those sixty seconds is used for the one call and not kept.
@@ -133,6 +135,30 @@ $be->relaties()->list();
 ```
 
 Both share the subscription key, the transport and the token store. Tokens are kept per client key, so the administrations never see each other's token. Store client keys encrypted, for example with an `encrypted` cast.
+
+### The activation link and the webhook
+
+An application for many SnelStart customers does not ask each of them to copy a client key by hand. The SnelStart developer portal describes an activation flow for certified production integrations (October 2026); the package has no part in it, but `withClientKey()` is where the keys it delivers end up.
+
+- SnelStart gives you an app short name when it certifies the integration, and you give SnelStart a webhook URL.
+- Your application sends the customer to `https://web.snelstart.nl/couplings/activate/{appShortName}?referenceKey=...&successUrl=...`. The portal says `referenceKey` is required when the app has a webhook and holds at most 500 characters: it is your own value, such as a customer number, that comes back with the webhook. `successUrl` is optional, URL encoded, and is where the customer is sent afterwards.
+- The customer logs in to SnelStart Web, picks an administration and confirms the coupling. SnelStart then posts JSON to your webhook URL:
+
+```json
+{ "KoppelSleutel": "...", "ActionType": "Create", "ReferenceKey": "..." }
+```
+
+`ActionType` is `Create`, `Regenerate` or `Delete`. The portal states that a status of 200 to 299 counts as success and that a failed delivery is not retried, so store the key before you answer.
+
+What to do per action type:
+
+| `ActionType` | What your application does |
+| --- | --- |
+| `Create` | Store `KoppelSleutel` for the customer in `ReferenceKey`, encrypted, and use it with `withClientKey()`. |
+| `Regenerate` | Replace the stored key. Nothing to forget: a token is kept under a hash of the token URL and the client key, so the old token is never used for the new key. |
+| `Delete` | Remove the stored key and stop calling SnelStart for that customer. |
+
+The package ships no route or controller for this webhook: it does not know your customers, your database or how you authenticate a request from SnelStart. Write the route in your application.
 
 ## Where the keys go
 

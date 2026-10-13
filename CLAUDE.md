@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Config key: `snelstart`
 - Container: `Client` (alias `snelstart`), `Http\Transport` and `Token\TokenStore`, all singletons. There are no models.
 - The API documentation is behind a login: https://b2bapi-developer.snelstart.nl/apis. The error codes are on https://b2bapi-developer.snelstart.nl/foutcodes-v2.
+- What the docs say about getting the keys and about certification comes from the portal pages `/Authenticatie`, `/oAuth`, `/products` and `/Certificering` and from the "Maatwerk" tile under Koppelingen in SnelStart Web, read on 2026-10-13. Check those pages again before changing it, and never put a customer name, an administration id or a subscription name from a real account in the docs.
 
 ## Commands
 

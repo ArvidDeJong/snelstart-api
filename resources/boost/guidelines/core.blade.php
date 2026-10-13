@@ -16,6 +16,7 @@ A client for the SnelStart B2B API v2 (Dutch accounting software). It exchanges 
 - Every request, the token request included, gives up after 30 seconds and 10 seconds to connect: `SNELSTART_TIMEOUT` and `SNELSTART_CONNECT_TIMEOUT`.
 - Without `SNELSTART_CLIENT_KEY` the application boots; the first call throws `Snelstart config is incomplete: the client key is empty.`
 - `php artisan snelstart:test` checks the subscription key and the client key and exits with 0 or 1.
+- The subscription key comes from a subscription in the SnelStart developer portal (Profile, Subscriptions), the client key from the "Maatwerk" tile under Koppelingen in SnelStart Web, made by a user of the administration. SnelStart shows the client key once, and generating a new one invalidates the old one everywhere. Never ask the user to paste a key into the chat.
 - Never put a key or the token in a URL, a log line or output. The package replaces them with `[redacted]` in its own exception messages; the rest of a response body can still hold data of the administration.
 - In tests, never call SnelStart: `Http::preventStrayRequests()`, fake `auth.snelstart.nl/*` (return an `access_token`) and `b2bapi.snelstart.nl/*`, and set `snelstart.client_key` to any value. Keep the test cache on the `array` store. A fake for `all()` must return fewer than 500 rows, or the next page is the same one and `all()` throws `Snelstart paging does not advance`.
 

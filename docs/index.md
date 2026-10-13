@@ -26,7 +26,8 @@ The client is plain PHP and works in any project. In a Laravel application the p
 
 - No Eloquent models, no migrations and no database tables. You get arrays back and store what you need yourself.
 - No synchronisation, no scheduler and no queue jobs. When and how often you call SnelStart is up to your application.
-- No webhooks and no routes.
+- No webhooks and no routes, also not for the activation webhook with which SnelStart delivers client keys to a production integration; that route is yours. See [the activation link and the webhook](concepts.md#the-activation-link-and-the-webhook).
+- No `grant_type=password`. The client key flow is the only one the package implements.
 - No validation and no mapping of fields. The arrays you pass go to SnelStart as they are, and the decoded response comes back as it is; which fields an endpoint takes is in the SnelStart API documentation.
 - No retry for a 429 or a 5xx.
 

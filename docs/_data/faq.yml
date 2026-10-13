@@ -18,8 +18,12 @@
 - q: What do I need to use darvis/snelstart, and what does it cost?
   a: >-
     PHP 8.2 or higher, and a client key and a subscription key for the B2B API, both issued by
-    SnelStart. The Laravel integration needs Laravel 11, 12 or 13; without Laravel the package needs
-    the cURL extension. The package itself is free and MIT licensed.
+    SnelStart. The subscription key comes from a subscription on the product "Ontwikkeling & Test"
+    in the SnelStart developer portal (Profile, Subscriptions); the client key is generated on the
+    "Maatwerk" tile under Koppelingen in SnelStart Web, by a user of the administration, and is shown
+    once. The Laravel integration needs Laravel 11, 12 or 13; without Laravel the package needs the
+    cURL extension. The package itself is free and MIT licensed; SnelStart charges for certifying
+    an integration.
 
 - q: How does darvis/snelstart authenticate with SnelStart, and where is the access token kept?
   a: >-

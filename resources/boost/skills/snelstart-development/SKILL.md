@@ -117,6 +117,15 @@ $snelstart->relaties()->all();
 
 `withClientKey()` returns a new client with the same subscription key, transport and token store. Tokens are kept per client key. Keep the client keys in an `encrypted` cast, never in plain text and never in a log line.
 
+## Where the keys come from
+
+Two keys, two places, as the SnelStart developer portal and SnelStart Web describe it:
+
+- **Subscription key** (`SNELSTART_SUBSCRIPTION_KEY`): the developer portal, https://b2bapi-developer.snelstart.nl. Products, subscribe to "Ontwikkeling & Test" (90 days, limited calls, free to renew), then Profile, Subscriptions, Show the primary key. A permanent key comes with a "Maatwerk" or "Productie" subscription after SnelStart has certified the integration.
+- **Client key** (`SNELSTART_CLIENT_KEY`): SnelStart Web, https://web.snelstart.nl, by a user of the administration. Koppelingen, tile "Maatwerk" by SnelStart Software B.V., generate the key. It is shown once; the tile of an active coupling shows the scopes and the activation date, not the key. "Genereer nieuwe sleutel" replaces the old key, and every application that still uses it stops working.
+- An integration for many customers gets the client keys through SnelStart's activation link and a webhook (`KoppelSleutel`, `ActionType` `Create`/`Regenerate`/`Delete`, `ReferenceKey`). The application stores the key and uses it with `withClientKey()`. The package has no route for that webhook.
+- `php artisan snelstart:test` says which of the two keys is refused.
+
 ## Without Laravel
 
 ```php
@@ -167,4 +176,5 @@ In Laravel, `app()->instance(\Darvis\Snelstart\Http\Transport::class, $transport
 - Don't retry a 401 yourself, and don't retry a write after a timeout without checking whether it arrived.
 - Don't catch `Illuminate\Http\Client\ConnectionException` around a SnelStart call: it never arrives; catch `SnelstartException` and check for status `0`.
 - Don't read settings with `config('snelstart.…')`; use `Snelstart::config()`.
+- Don't ask the user to paste a key into the chat, and don't read `.env` to show one. Point at `php artisan snelstart:test`, which says which key is wrong without printing it.
 - Don't use the class names of 1.x (`Services\SnelstartAPI`, `Standalone\SnelstartAPI`, `EchoService`, `getRelaties()`): they are gone.

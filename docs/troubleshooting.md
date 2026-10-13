@@ -32,7 +32,7 @@ In every message, the part after `Response:` is what SnelStart answered. A key o
 
 **Cause.** The token endpoint did not accept the client key. `[redacted]` in the message is where the server echoed your key.
 
-**Fix.** Compare the key with the one in SnelStart Web: the whole key, without spaces or quotes around it. A 5xx here is on the side of SnelStart; try again later.
+**Fix.** Compare the key with the one in SnelStart Web: the whole key, without spaces or quotes around it. A key that worked before and is refused now was probably generated again on the Maatwerk tile in SnelStart Web: that tile warns that a new key replaces the old one, so every application has to get the new key. A 5xx here is on the side of SnelStart; try again later.
 
 ## Snelstart token response does not contain access_token.
 
@@ -76,7 +76,7 @@ The codes and their texts are in `Darvis\Snelstart\ErrorCodes::MESSAGES`, taken 
 
 **Cause.** No answer came back: the host name did not resolve (`cURL error 6`), the connection was refused (`cURL error 7`), or the answer took longer than the timeout (`cURL error 28`). `$e->status()` is `0`, and `$e->getPrevious()` is the original exception. In a test it reads `No response: Attempted request to [...] without a matching fake`: a request you did not fake.
 
-**Fix.** Check that the server can reach `b2bapi.snelstart.nl` and `auth.snelstart.nl` over HTTPS. For a slow call, raise `SNELSTART_TIMEOUT`. After a timeout on a call that writes, check in SnelStart whether it arrived before sending it again.
+**Fix.** Check that the server can reach `b2bapi.snelstart.nl` and `auth.snelstart.nl` over HTTPS. For a slow call, raise `SNELSTART_TIMEOUT`. After a timeout on a call that writes, check in SnelStart whether it arrived before sending it again. A `cURL error 35` (SSL connect error) on an old server: the SnelStart developer portal states that SnelStart supports TLS 1.2 only, so the OpenSSL behind your PHP must speak it.
 
 ## Snelstart request data cannot be sent as JSON
 
