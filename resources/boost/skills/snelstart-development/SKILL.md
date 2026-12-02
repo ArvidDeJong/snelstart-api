@@ -82,6 +82,7 @@ Snelstart::relaties()->delete($relatie['id']);
 - A reference to another row is an array with its id: `'relatie' => ['id' => $relatieId]`, `'artikel' => ['id' => $artikelId]`.
 - `update()` sends a `PUT`; the API documents the whole model for it. Fetch the row, change it, send it back.
 - Dates are ISO 8601 strings; amounts are numbers. Don't invent fields: take them from a response or the SnelStart documentation.
+- A purchase booking from a PDF or image is asynchronous at SnelStart: `post('inkoopboekingen/CreateFromAttachment', ['fileName' => $name, 'content' => base64_encode($bytes)])` returns an `instanceId` (their documentation sets a limit of 5 MB); `get('inkoopboekingen/GetCreateFromAttachmentStatus', ['instanceId' => $instanceId])` returns the `status` and, once it is made, the `inkoopboekingId`. Ask for the status from a delayed job, not in a loop in the request.
 - Write from a queued job. Rethrow for status `0`, `429` and `>= 500` so the queue retries; `fail()` for other statuses.
 
 ## Error codes
