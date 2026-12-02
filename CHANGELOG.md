@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Documentation only; nothing in the package changes.
+- The API reference lists three more endpoints from the SnelStart developer portal, called with
+  `get()` and `post()`: `inkoopboekingen/CreateFromAttachment` and
+  `inkoopboekingen/GetCreateFromAttachmentStatus` (a purchase booking from an attachment, made in the
+  background) and `authorization/HasUserAccessToAdministration`. The Boost skill describes the first
+  two.
+
 ## [2.0.1] - 2026-12-02
 
 ### Changed

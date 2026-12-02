@@ -78,6 +78,9 @@ Endpoints that are not a plain collection go through `get()`, `post()` and `put(
 | `put("verkooporders/{$id}/ProcesStatus", ['procesStatus' => ...])` | The process status of a sales order |
 | `get("verkoopfacturen/{$id}/ubl")` | A sales invoice as UBL |
 | `post('inkoopboekingen/ubl', $data)` | A purchase invoice from UBL |
+| `post('inkoopboekingen/CreateFromAttachment', ['fileName' => ..., 'content' => base64_encode($pdf)])` | Start a purchase booking from an attachment; the SnelStart documentation sets a limit of 5 MB and answers with an `instanceId` |
+| `get('inkoopboekingen/GetCreateFromAttachmentStatus', ['instanceId' => $instanceId])` | The status of that booking: `status`, and the `inkoopboekingId` once it exists |
+| `get('authorization/HasUserAccessToAdministration', ['userIdentifier' => $userId])` | Whether a user (a guid) has access to the administration: `['hasAccess' => true]` |
 | `get("documenten/{$type}/{$parentId}")` | The attachments of a booking or relation |
 | `put("btwaangiftes/{$id}/externAangeven", $data)` | Mark a VAT return as filed outside SnelStart |
 | `get('rapportages/periodebalans', ['start' => ..., 'end' => ...])` | The period balance; `rapportages/kolommenbalans` likewise |
