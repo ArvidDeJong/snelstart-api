@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-02
+
 ### Changed
 - Documentation only; nothing in the package changes.
 - The installation page now says where the two keys come from, as the SnelStart developer portal and
@@ -307,7 +309,8 @@ PHP client, and Laravel only supplies how requests are sent and where the token 
 - `SNELSTART_CLIENT_KEY` - Custom client key
 - `SNELSTART_SUBSCRIPTION_KEY` - B2B portal subscription key
 
-[Unreleased]: https://github.com/ArvidDeJong/snelstart-api/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/ArvidDeJong/snelstart-api/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/ArvidDeJong/snelstart-api/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.3.1...v2.0.0
 [1.3.1]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.2.0...v1.3.0
