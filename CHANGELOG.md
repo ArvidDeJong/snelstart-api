@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "How it works" describes SnelStart's activation link and webhook for a production integration, with
   what to do for each `ActionType`, and that the package has no route for it; the home page says so
   too. It also notes that the portal lists `grant_type` `password`, which the package does not implement.
+- "Upgrading" now also says what the SnelStart developer portal says about versions of the API: which
+  changes keep v2 and which give a new version, and that a new version of the API means a new major
+  version of the package.
 - Troubleshooting: a refused client key after it was generated again, and `cURL error 35` against the
   TLS 1.2 requirement the portal states.
 - The FAQ answer about requirements and the Laravel Boost guideline and skill carry the same facts,
