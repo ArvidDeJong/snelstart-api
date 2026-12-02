@@ -67,7 +67,7 @@ A collection such as `relaties()` is a `Darvis\Snelstart\Resource`: a path with 
 The SnelStart documentation gives 500 as the default for `$top`, the maximum number of results of one call. `list()` therefore returns at most the first 500 rows unless you page yourself. `all()` does the paging: it asks for 500 rows, hands them to your loop one by one, and asks for the next 500 only when your loop gets there. It stops after a page that is not full, and throws when a collection answers with the same page twice instead of the next one.
 
 ```php
-foreach ($snelstart->verkoopfacturen()->all(['$filter' => 'openstaandSaldo gt 0']) as $factuur) {
+foreach ($snelstart->verkoopfacturen()->all(['$filter' => 'OpenstaandSaldo gt 0']) as $factuur) {
     // ...
 }
 ```
@@ -78,7 +78,25 @@ The package does not know which methods a collection supports. Calling one SnelS
 
 ## Query and body
 
-A query array is encoded once, by the client: `['$filter' => "naam eq 'Jansen'", '$top' => 10]` becomes `?%24filter=naam%20eq%20%27Jansen%27&%24top=10`. `true` and `false` are sent as the words `true` and `false`.
+A query array is encoded once, by the client: `['$filter' => "Naam eq 'Jansen'", '$top' => 10]` becomes `?%24filter=Naam%20eq%20%27Jansen%27&%24top=10`. `true` and `false` are sent as the words `true` and `false`.
+
+### Filters
+
+The package passes `$filter` on as it is. What follows is from the page Filters & OData in the SnelStart developer portal:
+
+- A property in a filter is written in UpperCamelCase and is case-sensitive, while the response has it in lowerCamelCase: the response says `openstaandSaldo`, the filter says `OpenstaandSaldo`. Because it is case-sensitive, the lowerCamelCase name from the response does not work in a filter.
+- The OData functions themselves are lowerCamelCase: `substringof('Test', Naam) eq true`, `startswith(Naam,'Test') eq true`.
+- An id is written as `guid'...'` and a date as `datetime'...'`: `Id eq guid'75b4fe7b-062b-4ae1-bad1-5c5e3866a2ae'`, `ModifiedOn gt datetime'2026-07-16T23:59:59.999'`.
+- A property of a reference is reached with a slash: `VestigingsAdres/Land/Id`, `Artikel/Id`.
+- `$select` limits the fields of the answer: `$select=Id,Naam`.
+- A `Uri` field cannot be filtered on.
+
+```php
+$snelstart->relaties()->list(['$filter' => "BtwNummer eq 'NL123456789B01'", '$top' => 1]);
+$snelstart->relaties()->all(['$filter' => "ModifiedOn gt datetime'2026-12-01T00:00:00'"]);
+```
+
+SnelStart advises to ask for the next page only when the current one is full, because it sends no link to the next page. That is what `all()` does.
 
 A data array is sent as JSON. An empty array sends no body. What comes back is decoded: an array for a JSON object or list, `null` for an empty response, and the raw string when the response is not JSON. The methods of a collection always return an array.
 
@@ -113,6 +131,8 @@ try {
 ```
 
 The texts in `errors()` come from the list SnelStart publishes, which the package carries in `Darvis\Snelstart\ErrorCodes` (272 codes, in Dutch, as SnelStart wrote them). A number that is not in that list yet has `null`. Decide on the code, never on the text.
+
+Most refusals of a new relation are about one field that SnelStart checks: `REL-0006` (KvkNummer), `REL-0011` (Iban), `REL-0060` (an address with only some of its fields), `REL-0087` (the country of the VAT number differs from the country of the establishment address) and `REL-0088` (the VAT number). `ErrorCodes::message()` has the text SnelStart gives for each. Leave such a field out when your data cannot meet it, rather than letting the whole relation be refused.
 
 The codes are found by their shape, anywhere in the body. When your own data has that shape, say an article code `ART-0002` that SnelStart quotes in its answer, it is listed too.
 

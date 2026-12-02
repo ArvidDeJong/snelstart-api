@@ -109,6 +109,27 @@ Snelstart::put("verkooporders/{$id}/ProcesStatus", ['procesStatus' => 'Bevestigi
 $balance = Snelstart::get('rapportages/periodebalans', ['start' => '2026-01-01', 'end' => '2026-03-31']);
 ```
 
+A relation with an address, as the RelatieWriteModel in the SnelStart API reference describes it. `straat` includes the house number, and the country is a reference to a row of `landen()`, found by its `landcodeISO`:
+
+```php
+$nederland = null;
+foreach (Snelstart::landen()->all() as $land) {
+    if ($land['landcodeISO'] === 'NL') {
+        $nederland = $land['id'];
+    }
+}
+
+$adres = ['straat' => 'Voorbeeldstraat 1', 'postcode' => '1234 AB', 'plaats' => 'Amsterdam', 'land' => ['id' => $nederland]];
+
+$relatie = Snelstart::relaties()->create([
+    'relatiesoort' => ['Klant'],
+    'naam' => 'Example B.V.',
+    'vestigingsAdres' => $adres,
+    'correspondentieAdres' => $adres,
+    'krediettermijn' => 30,
+]);
+```
+
 The collections and what they support are listed in the [API reference](api-reference.md#collections).
 
 ## Before this goes live

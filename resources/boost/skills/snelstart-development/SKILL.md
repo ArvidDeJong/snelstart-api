@@ -64,6 +64,7 @@ $fields = Snelstart::get("relaties/{$id}/customFields");
 - `list()` on a large collection silently gives the first 500 rows only. For "all customers", "every invoice", a sync or an export, use `all()`.
 - `all()` is a generator: `iterator_to_array()` it only when you need the whole list in memory.
 - Collections without paging in the SnelStart documentation (`landen()`, `dagboeken()`, `kostenplaatsen()`, `btwtarieven()`, `artikelomzetgroepen()`, `verkoopordersjablonen()`) are one call in `all()` too.
+- In a `$filter` a property is UpperCamelCase and case-sensitive (`OpenstaandSaldo`, `Naam`, `BtwNummer`), while the response has it in lowerCamelCase (`openstaandSaldo`); the lowerCamelCase name does not work in a filter. An id is `guid'...'`, a date `datetime'...'`, a reference `VestigingsAdres/Land/Id`.
 - `prijsafspraken()` needs a `$filter` on `Artikel/Id`.
 - A collection that has no method: `Snelstart::resource('artikelen/prijsafspraken')->all()`.
 

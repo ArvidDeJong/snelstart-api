@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   TLS 1.2 requirement the portal states.
 - The FAQ answer about requirements and the Laravel Boost guideline and skill carry the same facts,
   and the skill tells an assistant not to ask for a key in the chat.
+- Two filter examples in "How it works" named the property in lowerCamelCase (`openstaandSaldo`, `naam`),
+  which does not work: the page Filters & OData of SnelStart says properties are UpperCamelCase and case-sensitive. They now
+  read `OpenstaandSaldo` and `Naam`, and a new section Filters sums up that page: the case of
+  properties and functions, `guid'...'` and `datetime'...'`, references with a slash, `$select`.
+- The quick start shows a relation with an address as the RelatieWriteModel describes it, with the
+  country from `landen()`, and "How it works" names the error codes a new relation is most often
+  refused for.
 
 ## [2.0.0] - 2026-10-13
 
