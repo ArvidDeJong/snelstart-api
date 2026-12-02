@@ -13,7 +13,7 @@ Only the latest minor release of 2.x receives security fixes. Upgrade before rep
 
 Please do **not** open a public issue. Report it privately instead:
 
-- via [GitHub private vulnerability reporting](https://github.com/ArvidDeJong/snelstart/security/advisories/new), or
+- via [GitHub private vulnerability reporting](https://github.com/ArvidDeJong/snelstart-api/security/advisories/new), or
 - by email to info@arvid.nl.
 
 Include the package version, the PHP version, the Laravel version if you use it and the steps that show the problem. Leave your

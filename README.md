@@ -1,7 +1,7 @@
 # SnelStart for PHP and Laravel
 
 [![Latest version](https://img.shields.io/packagist/v/darvis/snelstart.svg)](https://packagist.org/packages/darvis/snelstart)
-[![Tests](https://github.com/ArvidDeJong/snelstart/actions/workflows/tests.yml/badge.svg)](https://github.com/ArvidDeJong/snelstart/actions/workflows/tests.yml)
+[![Tests](https://github.com/ArvidDeJong/snelstart-api/actions/workflows/tests.yml/badge.svg)](https://github.com/ArvidDeJong/snelstart-api/actions/workflows/tests.yml)
 [![PHP version](https://img.shields.io/packagist/dependency-v/darvis/snelstart/php.svg)](https://packagist.org/packages/darvis/snelstart)
 [![License](https://img.shields.io/packagist/l/darvis/snelstart.svg)](LICENSE)
 
@@ -81,17 +81,17 @@ The arrays you pass go to SnelStart unchanged, and the decoded response comes ba
 
 ## Documentation
 
-The full documentation lives on the [documentation site](https://arviddejong.github.io/snelstart/):
+The full documentation lives on the [documentation site](https://arviddejong.github.io/snelstart-api/):
 
-- [Installation](https://arviddejong.github.io/snelstart/installation.html): the steps, the settings and how to check that it works
-- [Quick start](https://arviddejong.github.io/snelstart/quickstart.html): one complete example, a command that reads and creates customers
-- [How it works](https://arviddejong.github.io/snelstart/concepts.html): the token, the repeat after a 401, paging, error codes, timeouts and where the keys go
-- [API reference](https://arviddejong.github.io/snelstart/api-reference.html): every public class and method, and every collection
-- [Without Laravel](https://arviddejong.github.io/snelstart/standalone.html): the same client in a plain PHP project
-- [Testing](https://arviddejong.github.io/snelstart/testing.html): fake SnelStart in your tests
-- [Troubleshooting](https://arviddejong.github.io/snelstart/troubleshooting.html): every message with its cause and its fix
-- [Upgrading](https://arviddejong.github.io/snelstart/upgrading.html): from 1.x to 2.0
-- [FAQ](https://arviddejong.github.io/snelstart/faq.html): short answers
+- [Installation](https://arviddejong.github.io/snelstart-api/installation.html): the steps, the settings and how to check that it works
+- [Quick start](https://arviddejong.github.io/snelstart-api/quickstart.html): one complete example, a command that reads and creates customers
+- [How it works](https://arviddejong.github.io/snelstart-api/concepts.html): the token, the repeat after a 401, paging, error codes, timeouts and where the keys go
+- [API reference](https://arviddejong.github.io/snelstart-api/api-reference.html): every public class and method, and every collection
+- [Without Laravel](https://arviddejong.github.io/snelstart-api/standalone.html): the same client in a plain PHP project
+- [Testing](https://arviddejong.github.io/snelstart-api/testing.html): fake SnelStart in your tests
+- [Troubleshooting](https://arviddejong.github.io/snelstart-api/troubleshooting.html): every message with its cause and its fix
+- [Upgrading](https://arviddejong.github.io/snelstart-api/upgrading.html): from 1.x to 2.0
+- [FAQ](https://arviddejong.github.io/snelstart-api/faq.html): short answers
 
 ## Laravel Boost
 

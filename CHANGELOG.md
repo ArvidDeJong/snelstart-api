@@ -32,11 +32,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   country from `landen()`, and "How it works" names the error codes a new relation is most often
   refused for.
 
+### Fixed
+- The links to the documentation site and the repository pointed at `ArvidDeJong/snelstart`, the old
+  name of the repository. GitHub forwards the repository, but not its Pages site, so the homepage in
+  `composer.json`, the README links and the site's own `baseurl` gave a 404. They now point at
+  `snelstart-api`.
+
 ## [2.0.0] - 2026-10-13
 
 Version 2.0: a rewrite. The two clients of 1.x, one for Laravel and one on cURL, are now one plain
 PHP client, and Laravel only supplies how requests are sent and where the token is kept. See
-[Upgrading](https://arviddejong.github.io/snelstart/upgrading.html) for every old class and method.
+[Upgrading](https://arviddejong.github.io/snelstart-api/upgrading.html) for every old class and method.
 
 ### Added
 - **Every collection of the API**: `relaties()`, `artikelen()`, `verkooporders()`, `verkoopfacturen()`,
@@ -218,7 +224,7 @@ PHP client, and Laravel only supplies how requests are sent and where the token 
   clients, the echo service, the `snelstart:test` command, the service provider and the failure paths
   (401, 429, 5xx, timeouts, malformed JSON). The standalone client is tested against a small server
   on `127.0.0.1`. Nothing calls SnelStart.
-- A documentation site at https://arviddejong.github.io/snelstart/ with an FAQ and an `llms.txt`, and
+- A documentation site at https://arviddejong.github.io/snelstart-api/ with an FAQ and an `llms.txt`, and
   a Laravel Boost guideline and skill in `resources/boost/`.
 - The tooling of the other darvis packages: Pint, Larastan level 8, the `test`, `lint`, `format` and
   `analyse` composer scripts, CI on PHP 8.2 to 8.4 with Laravel 11, 12 and 13, issue forms,
@@ -301,10 +307,10 @@ PHP client, and Laravel only supplies how requests are sent and where the token 
 - `SNELSTART_CLIENT_KEY` - Custom client key
 - `SNELSTART_SUBSCRIPTION_KEY` - B2B portal subscription key
 
-[Unreleased]: https://github.com/ArvidDeJong/snelstart/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/ArvidDeJong/snelstart/compare/v1.3.1...v2.0.0
-[1.3.1]: https://github.com/ArvidDeJong/snelstart/compare/v1.3.0...v1.3.1
-[1.3.0]: https://github.com/ArvidDeJong/snelstart/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/ArvidDeJong/snelstart/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/ArvidDeJong/snelstart/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/ArvidDeJong/snelstart/releases/tag/v1.0.0
+[Unreleased]: https://github.com/ArvidDeJong/snelstart-api/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.3.1...v2.0.0
+[1.3.1]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/ArvidDeJong/snelstart-api/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/ArvidDeJong/snelstart-api/releases/tag/v1.0.0

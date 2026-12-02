@@ -172,7 +172,7 @@ test('the config holds the package facts and the sitemap plugin', function () {
     expect(file_get_contents(docsPath('_config.yml')))
         ->toContain('- jekyll-sitemap')
         ->toContain('name: darvis/snelstart')
-        ->toContain('baseurl: /snelstart')
+        ->toContain('baseurl: /snelstart-api')
         ->toContain('company: ARVID.NL')
         ->toContain('url: https://arvid.nl')
         ->not->toContain('footer_content');

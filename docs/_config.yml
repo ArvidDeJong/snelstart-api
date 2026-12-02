@@ -1,7 +1,7 @@
 title: SnelStart for PHP and Laravel
 description: "darvis/snelstart is a PHP client for the SnelStart B2B API v2, the API of the Dutch accounting software SnelStart. It fetches and keeps the access token, reads and writes every collection with paging, reports SnelStart error codes, and integrates with Laravel."
 url: https://arviddejong.github.io
-baseurl: /snelstart
+baseurl: /snelstart-api
 
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
@@ -13,9 +13,9 @@ plugins:
 # Facts about the package, used by the structured data and llms.txt.
 package:
   name: darvis/snelstart
-  repository: https://github.com/ArvidDeJong/snelstart
+  repository: https://github.com/ArvidDeJong/snelstart-api
   packagist: https://packagist.org/packages/darvis/snelstart
-  license_url: https://github.com/ArvidDeJong/snelstart/blob/main/LICENSE
+  license_url: https://github.com/ArvidDeJong/snelstart-api/blob/main/LICENSE
   requires: "PHP 8.2+, a SnelStart client key and a B2B API subscription key; Laravel 11, 12 or 13 for the Laravel integration"
   platforms: [PHP, Laravel]
   keywords: [laravel, snelstart, snelstart api, snelstart b2b api, snelstart laravel, snelstart php, accounting, bookkeeping, boekhouden, relaties, artikelen, verkooporders, api client]
@@ -30,13 +30,13 @@ search_enabled: true
 heading_anchors: true
 
 aux_links:
-  GitHub: https://github.com/ArvidDeJong/snelstart
+  GitHub: https://github.com/ArvidDeJong/snelstart-api
   Packagist: https://packagist.org/packages/darvis/snelstart
 aux_links_new_tab: true
 
 gh_edit_link: true
 gh_edit_link_text: Edit this page on GitHub
-gh_edit_repository: https://github.com/ArvidDeJong/snelstart
+gh_edit_repository: https://github.com/ArvidDeJong/snelstart-api
 gh_edit_branch: main
 gh_edit_source: docs
 gh_edit_view_mode: tree

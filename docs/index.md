@@ -77,7 +77,7 @@ foreach (Snelstart::relaties()->all() as $relatie) {
 
 ## Links
 
-- [Source on GitHub](https://github.com/ArvidDeJong/snelstart)
+- [Source on GitHub](https://github.com/ArvidDeJong/snelstart-api)
 - [Packagist](https://packagist.org/packages/darvis/snelstart)
-- [Changelog](https://github.com/ArvidDeJong/snelstart/blob/main/CHANGELOG.md)
-- [Report an issue](https://github.com/ArvidDeJong/snelstart/issues)
+- [Changelog](https://github.com/ArvidDeJong/snelstart-api/blob/main/CHANGELOG.md)
+- [Report an issue](https://github.com/ArvidDeJong/snelstart-api/issues)

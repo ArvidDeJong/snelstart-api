@@ -3,7 +3,7 @@
     "description": "PHP client for the SnelStart B2B API v2 (Dutch accounting software): token handling, every collection with paging, and a Laravel integration with facade, encrypted token cache and Http::fake() support.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://arviddejong.github.io/snelstart/",
+    "homepage": "https://arviddejong.github.io/snelstart-api/",
     "keywords": [
         "php",
         "laravel",
@@ -23,9 +23,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/ArvidDeJong/snelstart/issues",
-        "source": "https://github.com/ArvidDeJong/snelstart",
-        "docs": "https://arviddejong.github.io/snelstart/"
+        "issues": "https://github.com/ArvidDeJong/snelstart-api/issues",
+        "source": "https://github.com/ArvidDeJong/snelstart-api",
+        "docs": "https://arviddejong.github.io/snelstart-api/"
     },
     "require": {
         "php": "^8.2",
