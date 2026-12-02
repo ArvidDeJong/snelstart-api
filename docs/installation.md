@@ -32,7 +32,38 @@ The package needs two values, and SnelStart issues both:
 | Client key | Exchanges it for an access token: it is posted to the token endpoint as `clientkey`, with `grant_type=clientkey`. It belongs to one administration. Required for every call to the API. |
 | Subscription key | Sends it in the `Ocp-Apim-Subscription-Key` header of every call. Without it the header is left out. |
 
-The SnelStart developer portal describes the client key ("koppelsleutel") as managed by the user of an administration in SnelStart Web, and the subscription key as yours, found under Products in the portal. How you get access to either is up to SnelStart.
+The two keys come from two different places, and that is where most people get stuck. What follows is how the SnelStart developer portal and SnelStart Web describe it in October 2026; SnelStart issues both keys and can change the procedure.
+
+### The subscription key: the developer portal
+
+1. Create an account on the [SnelStart developer portal](https://b2bapi-developer.snelstart.nl/). The portal calls it a free temporary account; it gives access to the API documentation.
+2. Open **Products** and choose **Ontwikkeling & Test**. Give the subscription a name, tick the terms of use and click **Subscribe**. The portal says a subscription is required.
+3. Open **Profile**. Under **Subscriptions** the subscription has a primary key and a secondary key, hidden behind **Show**. The primary key is your `SNELSTART_SUBSCRIPTION_KEY`.
+
+The portal states that this development key is valid for 90 days and limited in the number of calls, and that a new test key can be made for free after those 90 days. The products **Maatwerk** and **Productie** give a permanent key, and the portal only hands one out after it has certified your integration (see below).
+
+### The client key: SnelStart Web
+
+The client key ("koppelsleutel", also spelled "koppelingssleutel") belongs to one administration and is made by a user of that administration, not in the developer portal:
+
+1. Log in on [SnelStart Web](https://web.snelstart.nl/) and pick the administration you want to talk to.
+2. Open **Koppelingen** and search for the tile **Maatwerk**, published by SnelStart Software B.V.
+3. Generate the key on that tile and copy it straight into `.env` as `SNELSTART_CLIENT_KEY`.
+
+Three things the tile says that are worth knowing before you click:
+
+- **The key is shown once.** The tile of an active coupling shows the date the coupling was activated and the parts of the administration it may read and write, but not the key. The only buttons are "Genereer nieuwe sleutel" and "Koppeling uitschakelen". A key you lost has to be generated again.
+- **A new key replaces the old one.** The tile warns that generating a new key invalidates the previous one, so every application that still uses it stops working at that moment.
+- **One maatwerk coupling per administration**, for the SnelStart packages inZicht and inControle.
+
+An application that serves many SnelStart customers does not collect client keys by hand: SnelStart posts them to your webhook when a customer activates the coupling. See [the activation link and the webhook](concepts.md#the-activation-link-and-the-webhook).
+
+### Later: certification
+
+The development subscription is for building. For a permanent subscription key the portal asks you to have the integration certified, and it describes two routes (October 2026):
+
+- **Maatwerk**, an integration for one SnelStart customer: a mail to partner@snelstart.nl with the relation number of that customer, the e-mail address you log in to the portal with (the permanent key is added to that account) and an address for the invoice. SnelStart tests the integration for at least a week. The portal names a one-off fee of 250 euro per key, and requires an inZicht or inControle licence on the customer's side.
+- **Productie**, an integration for many customers: the certification form on [snelstart.nl/api](https://www.snelstart.nl/api), plus a webhook URL, which the portal calls a requirement. After certification SnelStart issues a permanent production key, again at 250 euro per key, and the integration gets a tile in SnelStart Web.
 
 Both keys open a bookkeeping. Keep them in `.env`, never in the repository.
 

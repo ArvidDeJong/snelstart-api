@@ -4,14 +4,14 @@ Contributions are welcome: bug reports, fixes, documentation and ideas.
 
 ## Before you start
 
-- **Bugs:** open an [issue](https://github.com/ArvidDeJong/snelstart/issues/new/choose) with the steps to reproduce and the exception message. Leave your keys, the token and data from a real administration out.
+- **Bugs:** open an [issue](https://github.com/ArvidDeJong/snelstart-api/issues/new/choose) with the steps to reproduce and the exception message. Leave your keys, the token and data from a real administration out.
 - **Features:** open an issue first. This package stays small on purpose, so let's agree a feature fits before you build it.
 - **Security issues:** don't open an issue; see [SECURITY.md](SECURITY.md).
 
 ## Development
 
 ```bash
-git clone https://github.com/ArvidDeJong/snelstart.git
+git clone https://github.com/ArvidDeJong/snelstart-api.git
 cd snelstart
 composer install
 

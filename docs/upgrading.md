@@ -1,7 +1,7 @@
 ---
 title: "Upgrading"
 nav_order: 10
-description: "Upgrade darvis/snelstart from 1.x to 2.0: the two clients became one, what each old class and method is now, and what changed in exceptions and output."
+description: "Upgrade darvis/snelstart from 1.x to 2.0: what each old class and method is now, what changed in behaviour, and what a new SnelStart API version means."
 ---
 
 # Upgrading from 1.x to 2.0
@@ -43,3 +43,14 @@ Version 2 is a rewrite. Version 1 had two clients that had to be kept in step, o
 - **Requirements.** `illuminate/*` and Carbon are no longer required by the package, so it installs in a project without Laravel. In Laravel it still needs 11, 12 or 13.
 
 The messages `Snelstart API call failed. HTTP status: ...` and `Failed to retrieve access_token from Snelstart. ...` are unchanged, and so is the cache key of the token.
+
+# A new version of the SnelStart API
+
+The package calls version 2 of the B2B API: the version is part of the URL, and the default `base_url` is `https://b2bapi.snelstart.nl/v2`. The page "B2B-Api versioneringsstrategie" in the SnelStart developer portal says when SnelStart raises that number:
+
+- **No new version** for new resources, new operations and new optional parameters. You can use them straight away: the package passes your arrays on and returns what comes back, and `resource('path')` reaches a collection that has no named method yet.
+- **A new version** for a new required parameter, a renamed resource or operation, a changed data type, and a removed resource, operation or parameter.
+
+That page does not mention error codes. A new code can therefore appear within v2; the exception finds it, but `errors()` has no text for it until the package lists it.
+
+A new version of the API will be a new major version of this package, because the collections and their fields may change. Until then, `base_url` points the client at another version, at your own risk.
